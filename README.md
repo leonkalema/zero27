@@ -28,10 +28,23 @@ Details are in [SPEC.md](SPEC.md). Known attacks and controls are in [THREATS.md
 - It does not protect the backend. If the master key leaks, the fleet falls.
 - It is not unbreakable. It is as strong as SHA-256, the key storage and the implementation.
 
+## Reference module
+
+C11, no dependencies. ECU side and the backend calculations are in `src/`.
+
+```
+make test            # build and run the unit tests
+make test-sanitize   # same, with address and undefined-behaviour sanitizers
+```
+
+The tests run on a PC with a fake clock, fake memory and a fake random source.
+They do not prove anything about real hardware, fault injection or side channels.
+The module keeps `K_ecu` in plain memory. A production ECU keeps it in the HSM.
+
 ## Roadmap
 
 1. Spec review by people who break things for a living.
-2. Reference module in C, with unit tests on a PC.
+2. Reference module in C, with unit tests on a PC. First version is in `src/` and `tests/`.
 3. Attack test suite that runs the cases in THREATS.md against any 0x27 implementation.
 4. Tests on real hardware.
 
