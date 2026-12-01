@@ -63,6 +63,9 @@ sendKey data is `tester_id || mac`, 40 bytes.
 - The delay must also apply after a reset or power cycle.
 - A reset between requestSeed and sendKey must leave the ECU locked.
 - The ECU should log `tester_id` for every successful unlock.
+- A new requestSeed must drop any earlier seed and any earlier unlock.
+
+The reference module uses a 5 second seed timeout and a 10 second delay. These numbers are defaults, not requirements.
 
 ## 7. Backend
 
